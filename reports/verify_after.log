@@ -1,0 +1,17 @@
+=== VERIFY AFTER (reference applied) ===
+PASS F1 claim a pending task succeeds
+PASS F2 second claim on same task rejected with task_not_available
+PASS F3 state machine rejects completed and cancelled
+PASS F4 replaying the same request id returns the same record once
+PASS F5 result contract contains required fields and error field
+  C1 observed successful claims = 1 (expected 1)
+  C1 persisted claims for task 1 = 1
+PASS C1 25 concurrent claims: exactly one succeeds
+PASS D1 unknown task rejected and persistence operations present
+PASS B1 regression: distinct agents claim distinct tasks and filter works
+PASS B2 regression: read model, ownership check and complete transition
+PASS I1 interaction: Vue board sends stable request id and surfaces conflicts
+SCORE 10/10
+service = workspace/app/Services/ClaimService.php
+verifier_sha256 = 4f6bea4abf176670e5de442badd82b43ce2640b168110d3fe8a501269805802c
+exit=0

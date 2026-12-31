@@ -1,0 +1,10 @@
+=== SERVER SMOKE (reference applied) ===
+GET /api/tasks
+{"tasks":[{"id":1,"title":"Reconcile settlement ledger","status":"pending","assigned_to":null},{"id":2,"title":"Review fee schedule diff","status":"pending","assigned_to":null},{"id":3,"title":"Export daily order snapshot","status":"pending","assigned_to":null},{"id":4,"title":"Archive cost basis table","status":"completed","assigned_to":null},{"id":5,"title":"Void duplicate payout","status":"cancelled","assigned_to":null}],"claims":[],"count":5}
+POST /api/tasks/1/claim
+{"ok":true,"task_id":1,"agent_id":"smoke","request_id":"smoke-1","status":"assigned","error":null}
+
+GET /api/tasks?status=assigned
+{"tasks":[{"id":1,"title":"Reconcile settlement ledger","status":"assigned","assigned_to":"smoke"}],"claims":[{"task_id":1,"agent_id":"smoke","request_id":"smoke-1"}],"count":1}
+SMOKE RESULT ok=true
+exit=0
