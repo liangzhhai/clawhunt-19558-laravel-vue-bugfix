@@ -1,0 +1,19 @@
+name: p19558-verifier
+on: [push, workflow_dispatch]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: versions
+        run: php -v; node -v; npm -v
+      - name: run verifier and variants
+        run: bash ci/verify_all.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p19558-verifier-logs
+          path: reports/*.log

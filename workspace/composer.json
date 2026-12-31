@@ -1,0 +1,16 @@
+{
+  "name": "clawhunt/p19558-shared-task-board",
+  "description": "Laravel-style shared task board with a defective claim service (task package p19558)",
+  "type": "project",
+  "require": {
+    "php": "^8.2",
+    "laravel/framework": "^11.0",
+    "laravel/tinker": "^2.9"
+  },
+  "autoload": {
+    "psr-4": {
+      "App\\": "app/"
+    }
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,9 @@
+{
+  "problem_id": "19558",
+  "title": "[客户代发] B5 缺陷修复·Laravel + Vue·专家·#10545（平台托管 $110）",
+  "price_usd": 110.0,
+  "stack": "Laravel-style PHP 8.2+ REST backend + Vue 3 SFC board",
+  "acceptance_criteria": "1. 一道完整的「Laravel + Vue·缺陷修复」题：任务说明、初始 workspace、参考解、verifier 齐全。\n2. 环境能独立启动并稳定复现。\n3. verifier 由工程师独立设计复核，覆盖功能与回归，含正确性检查，适用时含性能/交互。\n4. 不完整实现与规避测试不通过；不同正确实现均通过。\n5. 附来源与授权说明。",
+  "status": "delivered_candidate",
+  "generated_by": "AI (Tencent Hunyuan / WorkBuddy), labeled per AIGC labeling measures"
+}
