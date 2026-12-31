@@ -50,11 +50,15 @@ run reports/verify_after.log
 
 {
   echo "=== SERVER SMOKE (reference applied) ==="
+  curl -s -X POST "$P19558_BASE/api/reset" > /dev/null
   echo "GET /api/tasks"; curl -s "$P19558_BASE/api/tasks"
-  echo; echo "POST /api/tasks/1/claim"; curl -s -X POST "$P19558_BASE/api/tasks/1/claim" \
-    -H 'Content-Type: application/json' -d '{"agent_id":"smoke","request_id":"smoke-1"}'
+  echo; echo "POST /api/tasks/1/claim"
+  OUT=$(curl -s -X POST "$P19558_BASE/api/tasks/1/claim" \
+    -H 'Content-Type: application/json' -d '{"agent_id":"smoke","request_id":"smoke-1"}')
+  echo "$OUT"
   echo; echo "GET /api/tasks?status=assigned"; curl -s "$P19558_BASE/api/tasks?status=assigned"
-  echo; echo "SMOKE PASS"
+  echo
+  if echo "$OUT" | grep -q '"ok":true'; then echo "SMOKE RESULT ok=true"; else echo "SMOKE RESULT unexpected"; fi
 } > reports/server_smoke.log 2>&1
 echo "exit=$?" >> reports/server_smoke.log
 
